@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>류제형 포트폴리오</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style id="css">
+/* VOICE work: a hiring manager reads it in two minutes, then prints it
+   IDEA a project portfolio binder: tabs for company and document, evidence cards that open
+   PICTURE career timeline: 32 years compressed, 2026 drawn large in teal
+   COLOUR deep navy #0F172A band, slate blue #1E3A8A headings, emerald teal #0D9488 accent
+   TYPE Noto Sans KR 900 display, 400/500 text
+   LAYOUT navy hero with headline left and figures, timeline full width; cards stack on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1222);--soft:light-dark(#f1f5f9,#111a2e);--ink:light-dark(#0f172a,#e2e8f0);--mute:light-dark(#475569,#94a3b8);--navy:#0F172A;--blue:light-dark(#1E3A8A,#93b4ff);--teal:light-dark(#0D9488,#2dd4bf);--line:light-dark(#dbe2ea,#24304a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.w{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;color:var(--blue);margin-bottom:18px}
+h3{font-size:18px}
+button{font:inherit;cursor:pointer;min-height:40px;border-radius:8px}
+button:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:20;background:var(--navy);color:#e2e8f0;border-bottom:1px solid #1e293b}
+.bar .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-block:10px}
+.brand{font-weight:900;font-size:18px;color:#fff;margin-right:auto}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:#1e293b;padding:3px;border-radius:10px}
+.seg button{background:none;border:0;color:#cbd5e1;padding:6px 12px}
+.seg button[aria-pressed=true]{background:#0D9488;color:#fff;font-weight:700}
+.act{background:#fff;color:var(--navy);border:0;padding:6px 14px;font-weight:700}
+.act.ghost{background:none;color:#e2e8f0;border:1px solid #475569}
+.act.on{background:#f59e0b;color:#111}
+.menu{position:relative}
+.menu ul{position:absolute;right:0;top:46px;list-style:none;margin:0;padding:6px;background:#fff;color:#0f172a;border-radius:10px;box-shadow:0 10px 30px #0004;min-width:190px;display:none}
+.menu.open ul{display:block}
+.menu li button{width:100%;text-align:left;background:none;border:0;padding:8px 12px}
+.menu li button:hover{background:#e6f4f2}
+.hero{background:var(--navy);color:#e2e8f0;padding:clamp(28px,5vw,60px) 0 clamp(24px,4vw,44px)}
+.tag{display:inline-block;background:#0D9488;color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px}
+.hero h1{font-size:clamp(30px,4.6vw,50px);font-weight:900;color:#fff;margin:16px 0 14px;max-width:20em;text-wrap:balance}
+.lead{max-width:66ch;color:#cbd5e1;font-size:17px;margin:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:26px}
+.fg{background:#1E3A8A;border-radius:12px;padding:14px 16px}
+.fg b{display:block;font-size:clamp(24px,2.6vw,30px);font-weight:900;color:#fff;white-space:nowrap}
+.fg span{font-size:14px;color:#c7d2fe}
+.tl{margin-top:22px;background:#111c34;border-radius:14px;padding:14px 16px 6px}
+.tl p{margin:0;font-size:14px;color:#94a3b8}
+.fig{position:relative;height:280px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px 'Noto Sans KR',sans-serif;fill:#e2e8f0}
+section{padding:clamp(32px,5vw,64px) 0}
+.alt{background:var(--soft)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:500;border-bottom:2px solid var(--blue)}
+.req td:first-child{font-weight:700;width:30%}
+.req td:last-child{white-space:nowrap;width:5.5em}
+.st{display:inline-block;padding:2px 10px;border-radius:99px;font-size:14px;font-weight:700;background:#0D9488;color:#fff}
+.st.l{background:none;border:1px solid var(--blue);color:var(--blue)}
+.note{color:var(--mute);font-size:15px;margin:14px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;border-radius:99px}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.cards{display:grid;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ch{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;background:none;border:0;color:inherit;text-align:left;padding:16px 18px}
+.chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.chip.ai{background:#ccfbf1;color:#115e59}.chip.pub{background:#dbeafe;color:#1e3a8a}
+.ch h3{font-size:17px}
+.ch small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+.chev{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .2s}
+.card.open .chev{transform:rotate(180deg)}
+.cb{display:none;padding:0 18px 18px;border-top:1px solid var(--line)}
+.card.open .cb{display:block}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0;font-size:15px}
+.meta dt{color:var(--mute);white-space:nowrap}.meta dd{margin:0}
+.par{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.par div{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.par b{display:block;color:var(--teal);font-size:14px;margin-bottom:4px}
+.fit{margin-top:24px;border-left:5px solid var(--teal);background:var(--soft);padding:18px 20px;border-radius:0 12px 12px 0;font-size:17px}
+.fit p{margin:6px 0 0}
+.dom{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.dom li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.dom b{display:block;color:var(--blue)}
+.dom span{font-size:15px;color:var(--mute)}
+.pls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.pl{border-top:4px solid var(--teal);background:var(--soft);border-radius:0 0 12px 12px;padding:16px 18px}
+.pl h3 span{display:block;color:var(--teal);font-size:15px}
+.pl ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.close{font-weight:900;font-size:clamp(20px,2.4vw,26px);color:var(--blue);margin-top:22px}
+.foot{background:var(--navy);color:#e2e8f0;padding:36px 0}
+.foot h2{color:#fff}
+.ct{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ct span{font-size:17px;margin-right:8px}
+.cp{background:#0D9488;color:#fff;border:0;padding:6px 14px;font-weight:700}
+.cp.g{background:none;border:1px solid #475569;color:#e2e8f0}
+.sheet{max-width:860px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,4vw,48px);box-shadow:0 10px 30px #0f172a14}
+.sheet h1{font-size:28px;font-weight:900;color:var(--blue)}
+.sheet h2{font-size:18px;border-bottom:2px solid var(--teal);padding-bottom:4px;margin:26px 0 10px}
+.sheet table td,.sheet table th{font-size:14px;padding:7px 8px}
+.sheet .sub{color:var(--mute);margin:6px 0 0;font-size:15px}
+.sheet p{margin:0 0 10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:10px;max-width:min(92vw,520px);z-index:50;box-shadow:0 8px 24px #0006;display:none}
+.toast.show{display:block}
+.editing [data-k]{outline:1px dashed var(--teal);outline-offset:2px;border-radius:3px;cursor:text}
+.editbar{background:#fef3c7;color:#78350f;font-size:15px}
+.editbar .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:8px}
+.editbar button{border:0;padding:6px 14px;font-weight:700;background:#0D9488;color:#fff}
+.editbar button.g{background:#fff;color:#78350f;border:1px solid #d6a23a}
+@media(max-width:700px){.par{grid-template-columns:1fr}.ch{grid-template-columns:1fr auto}.ch .chip{grid-column:1/-1;justify-self:start}.req thead{display:none}.req tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.req td{border:0;padding:3px 0;width:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@page{size:A4;margin:14mm}
+@media print{:root{color-scheme:light}body{background:#fff;color:#000;font-size:11pt}.no-print,.bar,.editbar,.toast,.tabs{display:none!important}.hero,.foot{background:#fff!important;color:#000!important;padding:0 0 12px}.hero h1,.foot h2,.fg b{color:#0F172A!important}.lead,.fg span{color:#333!important}.fg{background:#eef2ff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.tl{display:none}.card .cb{display:block!important}.card,.pl,.fit,.dom li,tr{break-inside:avoid}.sheet{border:0;box-shadow:none;padding:0;max-width:none}section{padding:14px 0}.alt{background:#fff}.chev{display:none}.cp{display:none}}
+</style></head><body>
+<div id="root"></div>
+<script type="application/json" id="data">{"name": "류제형", "phone": "010-9761-8349", "email": "sedori92@hanmail.net", "addr": "광주광역시 남구", "order": ["persona"], "companies": {"persona": {"company": "페르소나에이아이", "job": "AI 사업관리 PM(Project Manager)", "headline": "국가 과제를 기한 안에 끝까지 완수시키는 사업관리 PM", "lead": "32년 동안 국세청에서 계획을 세우고, 기한을 지키고, 증빙을 갖춰 보고해 왔습니다. 2026년에는 AI 과정을 밟으며 직접 MVP를 만들고 실전 PoC 팀을 이끌었습니다. 연구 과제의 일정표, 회의록, 보고서, 연구비 증빙을 첫 주부터 맡을 수 있습니다.", "figs": [["32년 2개월", "국세청 근무, 행정사무관(5급) 퇴직"], ["150여 건", "변호사 선임 없이 직접 수행한 조세소송"], ["7년", "세무서 팀장, 팀원 8~12명 일정·결재"], ["최우수상", "AI 캠퍼스 핵심융합 프로젝트"]], "reqTitle": "공고의 업무마다 해 본 일이 있습니다", "req": [["과제 일정표·회의록·주간보고 작성·관리", "세무서 팀장 7년: 사무분장, 업무별 1차 결재, 반기 근무평정. 소송 150여 건의 기일·제출 기한 관리. 실전프로젝트 팀장으로 일정표 운영", "즉시"], ["수행계획서·중간·최종 보고서 작성 지원", "본청 계획을 관할 실정에 맞춰 다시 세운 계획서, 소송 준비서면, 학술지 논문 제1저자, 공모전 기획서·발표자료", "즉시"], ["연구비 집행 증빙 자료 정리", "재경관리사, 회계학 석사, 32년 세무 증빙 검토, 전산회계 강의", "즉시"], ["참여기관·실증기관 일정 조율", "검찰청·법원·세무서 사이 소송 일정 조율, 상인협회 설득, 기업 멘토와의 과제 협의", "즉시"], ["특허·논문·SW(Software) 등록 성과물 정리", "KCI(Korea Citation Index) 등재 논문 게재, 2005 국세청 프로그램 경진대회 전국 4위 프로그램 개발", "1개월"], ["AI 서비스가 만들어지는 과정 이해", "「놓치지 않는 안부」: 데이터 설계 → 모델 → Streamlit 서비스까지 직접 구현", "즉시"]], "reqNote": "우대·공통 우대: 교육과정 팀장(PM) 역할 수행, 공모전 기획안 작성과 발표, 정보처리기사, AI 교육과정 최우수상, 즉시 입사 가능, 실증 현장 출장 가능(2종 보통 운전면허)", "fitTitle": "페르소나에이아이에서 이렇게 쓰겠습니다", "fit": "페르소나에이아이는 금융·공공 고객의 업무 규정과 지식을 AI 에이전트에 담는 회사입니다. 저는 공공기관의 규정, 결재선, 증빙 문화를 몸으로 압니다. 실증기관 담당자가 무엇을 걱정하는지 먼저 알아듣고, 개발자에게는 같은 내용을 일정과 산출물로 바꿔 전달하겠습니다.", "plan": [["첫 3개월", "과제 파악", ["진행 과제별 일정표·산출물 목록 정리", "주간보고·회의록 양식 통일", "연구비 집행 증빙 체크리스트"]], ["6개월", "관리 체계", ["참여·실증기관 일정 조율 창구 일원화", "중간보고서 작성 지원", "성과물(특허·논문·SW 등록) 대장"]], ["1년", "안정 운영", ["최종 보고서와 정산 무결점 마감", "과제 관리 매뉴얼 정리", "다음 과제 수행계획서 기획 지원"]]], "close": "일정은 미리 알리고, 증빙은 빠짐없이 갖추고, 보고는 결론부터 하겠습니다.", "summary": "국세청에서 32년 2개월 일하며 계획을 세우고, 기한을 지키고, 증빙을 갖춰 보고하는 일을 해 왔습니다. 세무서 팀장 7년 동안 팀원 8~12명의 사무분장과 1차 결재를 맡았고, 조세소송 150여 건의 기일과 제출 기한을 직접 관리했습니다. 2026년에는 AI(Artificial Intelligence) 데이터 분석과정에서 핵심융합 프로젝트 최우수상을 받고, 기업 연계 실전프로젝트의 팀장(PM, Project Manager)을 맡았습니다. 국가 R&D(Research and Development) 과제의 일정표, 회의록, 보고서, 연구비 증빙 정리를 바로 맡을 수 있습니다.", "nts": [["2018 ~ 2024", "세무서 팀장 7년 (팀원 8~12명)", "본청 계획을 관할 실정에 맞춰 세부 계획 수립, 사무분장, 업무별 1차 결재, 반기 근무평정. 근로장려금 신청·심사·지급 총괄"], ["2009 ~ 2018", "광주지방국세청 법무과·송무과", "조세행정·민사소송 150여 건 직접 수행. 기일·제출 기한·증빙 관리, 준비서면 작성, 검찰청·법원과 일정 조율"], ["2013 ~ 2015", "순천세무서 납세자보호실", "고충민원 조사·처리, 납세자 권리구제"], ["1992 ~ 2009", "정읍·남광주·여수·순천 세무서", "세목별 신고관리, 법인세, 세무조사"]], "intro": [["1. 지원동기: 공공의 언어와 AI의 언어를 잇는 사업관리 PM", "국가 R&D 과제는 좋은 기술만으로 끝나지 않습니다. 수행계획서에 적은 일정과 산출물을 지키고, 연구비를 규정대로 쓰고 증빙하고, 실증기관과 약속한 날짜를 맞춰야 과제가 완수됩니다. 저는 국세청에서 32년 동안 바로 그 일, 계획을 세우고 기한을 지키고 증빙을 갖춰 보고하는 일을 해 왔습니다. 페르소나에이아이가 금융·공공 고객의 업무 규정과 지식을 AI 에이전트에 담는 회사라는 점에서, 공공기관의 규정과 결재 문화를 안쪽에서 겪은 제 경험이 실증 현장과 개발팀 사이를 잇는 데 쓰일 수 있다고 생각해 지원했습니다."], ["2. 경력 중심의 직무 역량", "**일정과 산출물 관리.** 세무서 팀장으로 7년 동안 팀원 8~12명의 사무분장과 업무별 1차 결재를 맡았습니다. 본청 계획이 내려오면 관할 실정에 맞게 세부 계획을 다시 세우고, 일정마다 결과를 점검해 보고했습니다. 법무·송무 업무에서는 조세소송 150여 건의 기일과 제출 기한을 하나도 놓치지 않고 관리해 조세채권 413억 원을 확보했습니다.\n**문서 작성.** 소송 준비서면, 계획서, 직원 교육 교재를 썼고, 석사 논문을 한국세무학회 학술지에 제1저자로 실었습니다. 2026년에는 「놓치지 않는 안부」 AI 서비스의 기획서와 발표자료를 직접 만들어 공모전에 제출했습니다.\n**연구비 증빙.** 재경관리사와 회계학 석사, 32년 세무 실무로 증빙이 갖춰야 할 요건을 압니다. 연구비 집행 증빙도 규정에 맞게 빠짐없이 정리하겠습니다."], ["3. 프로젝트 경험: 직접 만들어 보았기에 개발자와 말이 통합니다", "AI 과정에서 독거노인을 맡은 복지공무원이 누구를 먼저 확인할지 돕는 서비스를 기획했습니다. 업무 흐름을 먼저 분석하고, 위험도 판단과 접촉 방식 결정을 나눈 구조를 설계한 뒤, 30명 × 4주의 합성데이터 120건으로 Python 모델과 Streamlit 화면까지 직접 구현했습니다. 실전프로젝트에서는 팀장으로 기업 과제인 AI 전력 수요·피크 예측 PoC의 범위와 일정을 정하고 역할을 나눴습니다. 데이터에서 모델, 서비스로 이어지는 과정을 손으로 겪어 보았기 때문에, 개발자의 진행 상황을 정확히 이해하고 일정 위험을 미리 알릴 수 있습니다."], ["4. 일하는 방식: 미리 알리고, 기록하고, 결론부터 보고합니다", "소송에서 기한을 놓치면 되돌릴 수 없다는 것을 배웠습니다. 그래서 일정은 미리 알리고, 회의는 결정사항과 담당자와 기한으로 남기고, 보고는 결론부터 합니다. 화가 난 민원인이나 입장이 다른 기관과도 먼저 듣고, 원하는 것을 정리하고, 합의안을 찾아 설득해 왔습니다. 수십 년 미등록이던 포장마차 상인들을 직권 등록 대신 여러 차례 만나 전원 자진 등록하게 한 일이 그 예입니다."], ["5. 보완할 점과 준비", "민간 기업의 국가 R&D 과제를 직접 관리해 본 경험은 없습니다. 입사 전후로 국가연구개발혁신법과 연구비 관리 기준을 먼저 익히고, 진행 중인 과제의 협약서와 수행계획서부터 읽어 첫 달 안에 과제별 일정표와 산출물 목록을 만들겠습니다. 50대에 AI를 새로 배워 20~30대 동료들과 최우수상을 받은 것처럼, 새 일을 배우는 속도에는 자신이 있습니다. 즉시 입사할 수 있고, 실증 현장 출장도 문제없습니다."], ["6. 입사 후 포부", "3개월 안에 진행 과제의 일정표, 회의록, 주간보고 양식을 하나로 정리하고 연구비 증빙 체크리스트를 만들겠습니다. 6개월 안에 참여기관·실증기관과의 일정 조율 창구를 일원화하고 중간보고서 작성을 지원하겠습니다. 1년 안에 최종 보고서와 정산을 무결점으로 마감하고, 과제 관리 매뉴얼을 남겨 다음 과제가 더 쉽게 시작되도록 하겠습니다."]]}}, "projects": [{"cat": "ai", "title": "「놓치지 않는 안부」 AI 서비스", "period": "2026.10 (공모전 제출)", "team": "기획·구현 직접 수행", "role": "문제 정의, 변수 설계, 합성데이터 구성, MVP(Minimum Viable Product, 최소 기능 제품) 구현, 기획서·발표자료 작성", "tech": "Python, 머신러닝, Streamlit", "p": "독거노인을 맡은 복지공무원은 여러 복지 기록과 안부 확인 정보를 보고 누구를 먼저 확인할지 스스로 판단해야 합니다.", "a": "복지공무원의 업무 흐름부터 분석했습니다. 연락두절, 식사곤란, 가족접촉 저하 같은 변수를 정하고, 위험도·긴급도 판단과 접촉 방식 결정을 나눈 구조를 설계했습니다. 30명 × 4주, 120건의 합성데이터를 만들어 96건은 학습, 24건은 검증에 썼습니다.", "r": "Streamlit 화면에서 우선 확인 대상, 접촉 방식, 위험 변화 추이를 보여 주는 MVP를 완성해 2026년 AI 활용 아이디어 공모전에 기획서와 함께 제출했습니다. 실제 개인정보 없이 핵심 기능을 시연할 수 있는 구조입니다."}, {"cat": "ai", "title": "AI 전력 수요·피크 예측 PoC (실전프로젝트)", "period": "2026.10.20 ~ 2026.12.16", "team": "팀장(PM, Project Manager) · 기업 유큐브 연계, 기업 멘토 배정", "role": "과제 기획, 일정관리, 핵심기능 발굴, 기업 멘토와의 협의, 발표 준비", "tech": "Python 데이터 분석, 시계열 예측, Streamlit, GitHub", "p": "대형 건물의 전력 피크는 요금과 설비 부담으로 바로 이어집니다. 기업이 낸 실제 과제를 12월 16일까지 PoC(Proof of Concept, 개념 검증)로 보여 줘야 했습니다.", "a": "기획서, 데이터베이스 분석보고서와 명세서, 개발 순서로 일정을 쪼개 역할을 나눴습니다. 국세청 시절 태양광 발전 설비 연구를 발표했던 경험으로 전력 용어와 현장 사정을 팀에 풀어 설명했습니다.", "r": "12월 16일 최종 발표회에서 결과를 발표합니다. (진행 중)"}, {"cat": "ai", "title": "AI 병원 안내 챗봇 '바로병원' (핵심융합 프로젝트)", "period": "2026.10", "team": "5명 팀 '독수리5형제'", "role": "서비스가 기존 병원 안내 사이트의 확장 프로그램으로 쓸 수 있는지 실행·점검, 발표자료 기획 검토와 수정", "tech": "LLM(Large Language Model, 대규모 언어모델) 챗봇, Streamlit", "p": "", "a": "", "r": "K-Digital Training AI캠퍼스 핵심융합 프로젝트 최우수상 (2026.10.19)"}, {"cat": "ai", "title": "조세 판례·심판례 분석과 서면 작성 지원 AI", "period": "진행 중", "team": "개인 기획", "role": "법무·송무 10년의 검토 기준을 데이터 구조로 옮기는 기획", "tech": "Python, 텍스트 분석, LLM", "p": "", "a": "판례와 심판례를 비교해 쟁점을 찾고, 소송의 방어·공격 논리를 정리하도록 돕는 도구를 기획하고 있습니다. LLM이 내놓은 답의 허점을 실무자의 눈으로 걸러 내는 과정이 핵심입니다.", "r": ""}, {"cat": "pub", "title": "조세소송 150여 건 직접 수행, 조세채권 413억 원 확보", "period": "2009 ~ 2018", "team": "광주지방국세청 법무과·송무과", "role": "소송 수행 담당", "tech": "법령·판례 분석, 소장·준비서면", "p": "재산을 빼돌린 체납자와 다른 채권자를 상대로 한 소송이 쌓였지만, 사건마다 변호사를 선임할 수는 없었습니다.", "a": "150여 건을 직접 맡아 소장과 준비서면을 쓰고 기일과 제출 기한을 관리했습니다. 추심의 소 논리를 새로 세우고, 압류금 추심소송은 조정으로 풀었습니다.", "r": "조세채권 413억 원 확보. 추심의 소로 320억 원 현금 징수, 2년 넘게 걸릴 소송을 조정으로 6개월에 끝내 93억 원 확보."}, {"cat": "pub", "title": "3심 역전승, 소송비용 배당제외 판례 확립", "period": "2011", "team": "광주지방국세청 법무과", "role": "소송 수행, 상고 논리 수립", "tech": "법리 분석", "p": "사해행위취소 소송에서 1심과 2심을 모두 졌습니다.", "a": "쟁점을 다시 분석해 상고 논리를 세우고 대법원에서 다퉜습니다.", "r": "3심에서 뒤집어 판례를 확립했습니다. 공정사회 구현 실천방안 보고대회 광주청 1위, 이 내용을 담은 논문을 『세무학연구』에 제1저자로 게재했습니다."}, {"cat": "pub", "title": "근로장려금 신청률 전국 1위", "period": "2023", "team": "세무서 팀장, 팀원 8~12명", "role": "근로장려금 신청·심사·지급 총괄", "tech": "자료 추출·분석, 맞춤 문자", "p": "받을 수 있는데도 신청하지 않는 분이 많았습니다. 고령 납세자는 신청 방법부터 어려워했습니다.", "a": "미신청자를 주기적으로 추출해 지급 가능성을 분석하고, 담당자와 전화번호만 담은 짧은 맞춤 문자로 안내했습니다. 고령 납세자는 일대일로 신청을 도왔습니다.", "r": "근로장려금 신청률 전국 1위."}, {"cat": "pub", "title": "미등록 포장마차 상인 전원 자진 사업자등록", "period": "2022 ~ 2023", "team": "세무서 팀", "role": "현장 설득과 합의 도출", "tech": "협상, 홍보물 제작", "p": "오래전 생긴 포장마차 수십 곳이 영업하면서도 등록을 하지 않아 수년 동안 민원이 이어졌습니다.", "a": "직권 등록 대신 상인협회를 여러 차례 만나 등록하면 무엇이 이익인지 쉬운 말로 설명했습니다. 홍보물을 만들고 현금영수증 스티커 부착과 발급 시연도 했습니다.", "r": "전원이 스스로 사업자등록을 하고 카드·현금영수증 가맹까지 마쳤습니다. 민원 해소와 소상공인 생계 보호를 함께 이뤘습니다."}, {"cat": "pub", "title": "악성민원 대응으로 직원 보호", "period": "2021", "team": "세무서 팀장", "role": "현장 대응, 사건 종결", "tech": "증거 확보, 민원조정위원회", "p": "민원인이 직원을 폭행하는 사건이 일어났습니다.", "a": "피해 직원을 먼저 보호하고 증거를 확보한 뒤, 민원조정위원회에 올려 절차대로 다뤘습니다.", "r": "보상과 사과로 종결했고, 악성민원 대응 우수사례로 부총리 겸 기획재정부장관 표창을 받았습니다."}, {"cat": "pub", "title": "「장애우를 위한 세금가이드」 엑셀 프로그램", "period": "2005", "team": "개인 개발", "role": "기획·개발·발표", "tech": "Excel VBA(Visual Basic for Applications)", "p": "장애인 승용차 면세와 자동차세 감면 제도가 복잡해 안내와 신고서 작성이 어려웠습니다.", "a": "조건을 입력하면 감면 여부를 안내하고 신고서 작성을 돕는 엑셀 VBA 프로그램을 만들었습니다.", "r": "국세청 프로그램 경진대회에 광주지방국세청 대표로 나가 본청에서 발표, 전국 4위."}, {"cat": "pub", "title": "거래·신고 대사로 자체 탈세정보 채택", "period": "2023", "team": "세무서 팀장", "role": "정보 수집·분석", "tech": "현장 확인, 거래·신고 내역 대사", "p": "현금결제를 유도한다는 정보가 들어왔지만 근거가 부족했습니다.", "a": "현장을 확인하고 거래 내역과 신고 내역을 하나씩 맞춰 보며 변칙 거래를 찾아냈습니다.", "r": "탈루금액 21억 원, 탈루세액 10억 원. 자체 탈세정보로 채택됐습니다."}], "domain": [["듣고 정리해 보고한다", "상대의 말을 듣고 의도를 파악해 요약하고, 결정할 사람에게 정확히 보고합니다."], ["읽고 핵심을 뽑는다", "긴 글과 판결문을 읽고 취지를 잡아 한 장으로 정리합니다."], ["주장의 허점을 찾는다", "상대 변호사의 주장에서 논리의 빈틈을 찾고 방어·공격 논리를 세웠습니다."], ["화난 사람을 설득한다", "민원인이 원하는 것을 먼저 듣고, 해결책이나 합의안을 찾아 설득합니다."], ["AI의 답을 감수한다", "LLM이 내놓은 방향의 허점을 찾아 사람이 원하는 목적에 맞게 고칩니다."], ["사람을 모으고 배치한다", "팀원의 능력을 보고 맞는 자리에 배치해 끝까지 함께 갑니다."], ["기술을 현장에 맞춘다", "IT 기술을 현장 실무에 맞게, 사람이 원하는 방향으로 기획합니다."]], "career": [["2026.10 ~ 2026.12", "실전프로젝트 (기업 유큐브 연계)", "팀장(PM). AI 전력 수요·피크 예측 PoC 기획·일정관리·핵심기능 발굴"], ["2026.06 ~ 2026.12", "스마트인재개발원 K-Digital Training AI캠퍼스", "지역산업연계 데이터 분석과정 (수료 예정), 핵심융합 프로젝트 최우수상"], ["2024.11 ~ 2025.06", "그린컴퓨터학원 (광주 첨단)", "프리랜서 강사. 전산회계 1급·전산세무 2급, NCS(National Competency Standards) 확인강사"], ["1992.09 ~ 2024.10", "국세청 (광주지방국세청 및 산하 세무서)", "32년 2개월, 행정사무관(5급) 퇴직. 아래 상세"]], "edu": [["교육", "스마트인재개발원 K-Digital Training AI캠퍼스 지역산업연계 데이터 분석과정", "2026.06.19 ~ 2026.12.16 (수료 예정)"], ["학력", "순천대학교 경영행정대학원 회계학 석사 (학점 4.5/4.5)", "2019.08"], ["학력", "한국방송통신대학교 법학과 (법학사)", "2011.02"], ["논문", "「사해행위취소권 행사에 관한 고찰」, 한국세무학회 『세무학연구』 제36권 제2호, 제1저자", "2019.06"], ["자격", "ADsP(Advanced Data Analytics Semi-Professional, 데이터분석 준전문가)", "2026.11"], ["자격", "정보처리기사 / 재경관리사 / 일반행정사 / 전산회계 1급 / 컴퓨터활용능력 2급", "2004 ~ 2025"], ["수상", "K-Digital Training AI캠퍼스 핵심융합 프로젝트 최우수상", "2026.10"], ["포장", "근정포장 (대통령) · 장관 표창 2회 · 국세청장 표창 4회", "2025.12 / 재직 중"]], "skill": "Python 데이터 처리·머신러닝, Streamlit 웹 서비스 구현·배포, HTML·CSS·JavaScript, GitHub, LLM(Large Language Model, 대규모 언어모델) 활용, Excel(VBA), 한글·PowerPoint, 전산회계 프로그램(KcLep)"}</script>
+<script id="app">
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let D=JSON.parse(document.getElementById('data').textContent);
+try{const l=localStorage.getItem('ryu-pf-draft');if(l&&!window.claude)D=JSON.parse(l)}catch(e){}
+const S={co:D.order[0],view:'pf',filter:'all',open:new Set([0]),edit:false,dirty:false};
+const VIEWS={pf:'포트폴리오',cv:'이력서',si:'자기소개서'};
+const GANTT=[['국세청 세무 실무',1992.7,2009.1,'세목별 신고관리·세무조사 17년'],['법무·송무',2009.1,2013.1,''],['납세자보호실',2013.1,2015,'고충민원'],['법무·송무',2015,2018,'조세소송 150여 건'],['세무서 팀장',2018,2024.8,'팀원 8~12명, 7년'],['강의',2024.85,2025.5,'전산회계·세무'],['AI 교육·프로젝트',2026.45,2026.96,'AI 과정·PoC']];
+const get=p=>p.split('.').reduce((o,k)=>o?.[k],D);
+const set=(p,v)=>{const ks=p.split('.');const last=ks.pop();const o=ks.reduce((o,k)=>o[k],D);o[last]=v;S.dirty=true};
+const t=(p,tag='span',cls='')=>`<${tag}${cls?` class="${cls}"`:''} data-k="${p}">${S.edit?esc(get(p)):md(get(p))}</${tag}>`;
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const C=()=>D.companies[S.co];const cp=k=>`companies.${S.co}.${k}`;
+function fromHash(){const h=location.hash.slice(1).split('-');if(D.companies[h[0]])S.co=h[0];if(VIEWS[h[1]])S.view=h[1];else S.view='pf'}
+function bar(){
+ return `<div class="bar no-print"><div class="w"><span class="brand">${esc(D.name)}</span>
+ ${D.order.length>1?`<div class="seg" role="group" aria-label="지원 회사">${D.order.map(k=>`<button data-co="${k}" aria-pressed="${S.co===k}">${esc(D.companies[k].company)}</button>`).join('')}</div>`:''}
+ <div class="seg" role="group" aria-label="문서">${Object.entries(VIEWS).map(([k,v])=>`<button data-view="${k}" aria-pressed="${S.view===k}">${v}</button>`).join('')}</div>
+ <div class="menu" id="pm"><button class="act" id="pbtn" aria-haspopup="true">PDF 인쇄/저장</button><ul>${Object.entries(VIEWS).map(([k,v])=>`<li><button data-print="${k}">${v} A4로 인쇄</button></li>`).join('')}</ul></div>
+ ${window.claude?`<button class="act ghost ${S.edit?'on':''}" id="ebtn">${S.edit?'편집 중':'편집'}</button>`:''}</div></div>
+ ${S.edit?`<div class="editbar no-print"><div class="w"><span>점선 칸을 눌러 바로 고치세요. 굵게는 **두 별표** 사이에 쓰면 됩니다.</span><button id="save">수정 내용 저장</button><button class="g" id="copyhtml">수정본 HTML 복사</button><button class="g" id="cancel">취소</button></div></div>`:''}`;
+}
+function pf(){
+ const c=C();
+ const pr=D.projects.map((p,i)=>[p,i]).filter(([p])=>S.filter==='all'||p.cat===S.filter);
+ return `<header class="hero"><div class="w">
+ <span class="tag">${t(cp('company'))} · ${t(cp('job'))} 지원</span>
+ <h1>${t(cp('headline'))}</h1>${t(cp('lead'),'p','lead')}
+ <div class="figs">${c.figs.map((f,i)=>`<div class="fg">${t(cp(`figs.${i}.0`),'b')}${t(cp(`figs.${i}.1`))}</div>`).join('')}</div>
+ <div class="tl"><p>32년의 공직과 2026년의 전환. 오른쪽 청록 구간은 2024년 이후를 크게 늘려 그렸습니다.</p><div class="fig"><svg id="gantt" role="img" aria-label="1992년부터 2026년까지 경력 일정표"></svg></div></div>
+ </div></header>
+ <section><div class="w"><h2>${t(cp('reqTitle'))}</h2>
+ <div class="tbl"><table class="req"><thead><tr><th>공고의 업무·요건</th><th>해 본 일과 근거</th><th>준비</th></tr></thead><tbody>
+ ${c.req.map((r,i)=>`<tr><td>${t(cp(`req.${i}.0`))}</td><td>${t(cp(`req.${i}.1`))}</td><td><span class="st ${r[2]==='즉시'?'':'l'}">${t(cp(`req.${i}.2`))}</span></td></tr>`).join('')}
+ </tbody></table></div>${t(cp('reqNote'),'p','note')}</div></section>
+ <section class="alt" id="projects"><div class="w"><h2>프로젝트와 성과</h2>
+ <div class="tabs no-print" role="group" aria-label="분류">${[['all','전체'],['ai','AI·데이터 프로젝트'],['pub','공공·법무 성과']].map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.filter===k}">${v} <small>${k==='all'?D.projects.length:D.projects.filter(p=>p.cat===k).length}</small></button>`).join('')}</div>
+ <div class="cards">${pr.map(([p,i])=>{const o=S.open.has(i)||S.edit;return `<article class="card ${o?'open':''}">
+ <${S.edit?'div':'button'} class="ch" ${S.edit?'':`data-acc="${i}" aria-expanded="${o}"`}><span class="chip ${p.cat}">${p.cat==='ai'?'AI·데이터':'공공·법무'}</span><span><h3>${t(`projects.${i}.title`)}</h3><small>${t(`projects.${i}.period`)}</small></span><span class="chev" aria-hidden="true">⌄</span></${S.edit?'div':'button'}>
+ <div class="cb"><dl class="meta"><dt>팀 구성</dt><dd>${t(`projects.${i}.team`)}</dd><dt>본인 역할</dt><dd>${t(`projects.${i}.role`)}</dd><dt>사용 기술</dt><dd>${t(`projects.${i}.tech`)}</dd></dl>
+ <div class="par">${[['p','Problem 문제'],['a','Action 행동'],['r','Result 결과']].map(([k,l])=>`<div><b>${l}</b>${t(`projects.${i}.${k}`)}</div>`).join('')}</div></div></article>`}).join('')}</div>
+ <div class="fit"><h3>${t(cp('fitTitle'))}</h3>${t(cp('fit'),'p')}</div></div></section>
+ <section><div class="w"><h2>제가 잘하는 일</h2><ul class="dom">${D.domain.map((d,i)=>`<li>${t(`domain.${i}.0`,'b')}${t(`domain.${i}.1`)}</li>`).join('')}</ul></div></section>
+ <section class="alt"><div class="w"><h2>입사 후 1년 계획</h2><div class="pls">${c.plan.map((p,i)=>`<div class="pl"><h3>${t(cp(`plan.${i}.0`))}<br>${t(cp(`plan.${i}.1`))}</h3><ul>${p[2].map((x,j)=>`<li>${t(cp(`plan.${i}.2.${j}`))}</li>`).join('')}</ul></div>`).join('')}</div>${t(cp('close'),'p','close')}</div></section>`;
+}
+const rows=(arr,base)=>arr.map((r,i)=>`<tr>${r.map((x,j)=>`<td>${t(`${base}.${i}.${j}`)}</td>`).join('')}</tr>`).join('');
+function cv(){
+ const c=C();
+ return `<section><div class="w"><article class="sheet"><h1>이력서 · ${esc(D.name)}</h1>
+ <p class="sub">지원: ${t(cp('company'))} · ${t(cp('job'))}<br>${t('phone')} · ${t('email')} · ${t('addr')}</p>
+ <h2>요약</h2><p><b>${t(cp('headline'))}</b></p>${t(cp('summary'),'p')}
+ <h2>공고 업무와 준비 상태</h2><div class="tbl"><table><tr><th>공고의 업무·요건</th><th>근거</th><th>준비</th></tr>${rows(c.req,cp('req'))}</table></div>
+ <h2>프로젝트 경험 (2026)</h2><div class="tbl"><table><tr><th>프로젝트</th><th>기간</th><th>팀 구성</th><th>역할</th></tr>${D.projects.map((p,i)=>p.cat==='ai'?`<tr><td>${t(`projects.${i}.title`)}</td><td>${t(`projects.${i}.period`)}</td><td>${t(`projects.${i}.team`)}</td><td>${t(`projects.${i}.role`)}</td></tr>`:'').join('')}</table></div>
+ <h2>경력</h2><div class="tbl"><table>${rows(D.career,'career')}</table></div>
+ <h2>국세청 상세</h2><div class="tbl"><table>${rows(c.nts,cp('nts'))}</table></div>
+ <h2>학력·자격·수상</h2><div class="tbl"><table>${rows(D.edu,'edu')}</table></div>
+ <h2>IT·데이터 역량</h2>${t('skill','p')}</article></div></section>`;
+}
+function si(){
+ const c=C();
+ return `<section><div class="w"><article class="sheet"><h1>자기소개서 · ${esc(D.name)}</h1><p class="sub">지원: ${t(cp('company'))} · ${t(cp('job'))}</p>
+ ${c.intro.map((s,i)=>`<h2>${t(cp(`intro.${i}.0`))}</h2>${t(cp(`intro.${i}.1`),'p')}`).join('')}</article></div></section>`;
+}
+function foot(){
+ return `<footer class="foot"><div class="w"><h2>연락처</h2><div class="ct"><span>${esc(D.name)} · ${esc(D.phone)} · ${esc(D.email)}</span>
+ <button class="cp" data-copy="email">이메일 복사</button><button class="cp" data-copy="phone">연락처 복사</button><button class="cp g" data-copy="all">한 번에 복사</button></div>
+ <p class="note" style="color:#94a3b8">PM: Project Manager · AI: Artificial Intelligence · PoC: Proof of Concept · MVP: Minimum Viable Product · LLM: Large Language Model · DX: Digital Transformation · AX: AI Transformation</p></div></footer>
+ <div class="toast" id="toast" role="status"></div>`;
+}
+function render(){
+ const views={pf,cv,si};
+ const root=$('#root');
+ root.className=S.edit?'editing':'';
+ root.innerHTML=bar()+views[S.view]()+foot();
+ if(S.edit)root.querySelectorAll('[data-k]').forEach(el=>{el.contentEditable='true';el.spellcheck=false});
+ document.title=`류제형 · ${C().company} ${VIEWS[S.view]}`;
+ const g=$('#gantt');if(g){ro.disconnect();ro.observe(g)}
+}
+function draw(){
+ const s=$('#gantt');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const n=W<560,L=n?16:130,R=12,T=18,B=26,brk=L+(W-L-R)*.6;
+ const x=y=>y<=2024.8?L+(y-1992)/(32.8)*(brk-L):brk+(y-2024.8)/2.2*(W-R-brk);
+ const tr=[...new Set(GANTT.map(d=>d[0]))],rh=(H-T-B)/tr.length,bh=Math.min(18,rh*.5);
+ let o=`<rect x="${brk}" y="${T-6}" width="${W-R-brk}" height="${H-T-B+6}" fill="#0D9488" opacity=".14" rx="6"/>`;
+ (n?[1992,2009,2018,2024.8,2026]:[1992,2000,2009,2013,2018,2024.8,2026]).forEach(v=>{const X=x(v);o+=`<line x1="${X}" x2="${X}" y1="${T-6}" y2="${H-B}" stroke="#334155"/><text x="${X}" y="${H-7}" text-anchor="middle">${v===2024.8?'퇴직':Math.floor(v)}</text>`});
+ tr.forEach((name,i)=>{const y=T+i*rh+rh/2;if(!n)o+=`<text x="0" y="${y+4}">${name}</text>`;const seg=GANTT.filter(d=>d[0]===name);
+  seg.forEach((d,j)=>{const x1=x(d[1]),x2=x(d[2]),late=d[1]>2024;o+=`<rect x="${x1}" y="${y-bh/2}" width="${Math.max(3,x2-x1)}" height="${bh}" rx="4" fill="${late?'#2dd4bf':'#6b8cff'}"/>`;
+   const lab=n?(j===seg.length-1?name:''):d[3];if(lab){const fits=x2+6+lab.length*13<W;o+=`<text x="${fits?x2+6:x1-6}" y="${y+4}" text-anchor="${fits?'start':'end'}">${lab}</text>`}})});
+ s.innerHTML=o;
+}
+const ro=new ResizeObserver(draw);
+function toast(m){const el=$('#toast');if(!el)return;el.textContent=m;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),4200)}
+async function copy(txt,label){try{await navigator.clipboard.writeText(txt);toast(`${label}를 복사했습니다.`)}catch(e){toast(`복사가 막혀 있습니다. 직접 선택해 주세요: ${txt}`)}}
+function docHTML(){
+ const head='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>류제형 포트폴리오</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">';
+ return `<!DOCTYPE html>\n<html lang="ko"><head>${head}<style id="css">${$('#css').textContent}</style></head><body>\n<div id="root"></div>\n<script type="application/json" id="data">${JSON.stringify(D).replace(/</g,'\\u003c')}</`+`script>\n<script id="app">${$('#app').textContent}</`+`script>\n</body></html>`;
+}
+let saved=JSON.stringify(D);
+async function save(){
+ const html=docHTML();
+ const a=window.claude?await window.claude.use('artifact').catch(()=>null):null;
+ if(a){try{await a.publish(html);saved=JSON.stringify(D);S.dirty=false;toast('저장했습니다. 새 버전으로 다시 열립니다.')}catch(e){toast('저장하지 못했습니다: '+(e?.message||e))}}
+ else{try{localStorage.setItem('ryu-pf-draft',JSON.stringify(D));toast('이 브라우저에 저장했습니다. 공개 파일에 반영하려면 수정본 HTML 복사를 쓰세요.')}catch(e){toast('저장할 수 없는 브라우저입니다.')}S.dirty=false}
+}
+document.addEventListener('input',e=>{const el=e.target.closest?.('[data-k]');if(el&&S.edit)set(el.dataset.k,el.innerText.replace(/\n{3,}/g,'\n\n').trim())});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');const m=$('#pm');
+ if(m&&!e.target.closest('#pm'))m.classList.remove('open');
+ if(!b)return;
+ if(b.dataset.co){S.co=b.dataset.co;location.hash=S.co+(S.view==='pf'?'':'-'+S.view);render()}
+ else if(b.dataset.view){S.view=b.dataset.view;location.hash=S.co+(S.view==='pf'?'':'-'+S.view);render();scrollTo(0,0)}
+ else if(b.dataset.f){S.filter=b.dataset.f;render();$('#projects')?.scrollIntoView()}
+ else if(b.dataset.acc!==undefined){const i=+b.dataset.acc;S.open.has(i)?S.open.delete(i):S.open.add(i);const card=b.closest('.card');card.classList.toggle('open');b.setAttribute('aria-expanded',card.classList.contains('open'))}
+ else if(b.id==='pbtn')m.classList.toggle('open');
+ else if(b.dataset.print){S.view=b.dataset.print;render();if(window.top!==window)toast('미리보기 창에서는 인쇄가 막힐 수 있습니다. GitHub Pages 주소에서 열면 바로 A4로 저장됩니다.');setTimeout(()=>{try{window.print()}catch(e){}},300)}
+ else if(b.id==='ebtn'){S.edit=!S.edit;render()}
+ else if(b.id==='cancel'){D=JSON.parse(saved);S.edit=false;S.dirty=false;render()}
+ else if(b.id==='save')save();
+ else if(b.id==='copyhtml')copy(docHTML(),'수정본 HTML');
+ else if(b.dataset.copy){const v={email:D.email,phone:D.phone,all:`${D.name} ${D.phone} ${D.email}`}[b.dataset.copy];copy(v,{email:'이메일',phone:'연락처',all:'이름·연락처·이메일'}[b.dataset.copy])}
+});
+addEventListener('hashchange',()=>{fromHash();render()});
+addEventListener('beforeprint',()=>{document.querySelectorAll('.card').forEach(c=>c.classList.add('open'))});
+fromHash();render();
+}
+</script>
+</body></html>
