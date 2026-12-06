@@ -11,7 +11,10 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;line-break:strict;overflow-wrap:break-word;hyphens:none}
+p,td,li,dd,.par div,.lead,.note,.fit p,.dom span,.cs p{text-wrap:pretty}
+@media (min-width:700px),print{p,td,li,dd,.par div,.lead,.note,.fit p,.dom span,.cs p{text-align:justify}}
+th,.req td:first-child,.req td:last-child,.ft td:first-child{text-align:left}
 .w{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
 h1,h2,h3{line-height:1.2;letter-spacing:-.02em;margin:0}
 h2{font-size:clamp(24px,3vw,32px);font-weight:900;color:var(--blue);margin-bottom:18px}
@@ -38,7 +41,7 @@ button:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--tea
 .lead{max-width:66ch;color:#cbd5e1;font-size:17px;margin:0}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:26px}
 .fg{background:#1E3A8A;border-radius:12px;padding:14px 16px}
-.fg b{display:block;font-size:clamp(24px,2.6vw,30px);font-weight:900;color:#fff;white-space:nowrap}
+.fg b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:900;color:#fff;line-height:1.2}
 .fg span{font-size:14px;color:#c7d2fe}
 .tl{margin-top:22px;background:#111c34;border-radius:14px;padding:14px 16px 6px}
 .tl p{margin:0;font-size:14px;color:#94a3b8}
@@ -125,7 +128,7 @@ const GANTT=[['국세청 세무 실무',1992.7,2009.1,'세목별 신고관리·�
 const get=p=>p.split('.').reduce((o,k)=>o?.[k],D);
 const set=(p,v)=>{const ks=p.split('.');const last=ks.pop();const o=ks.reduce((o,k)=>o[k],D);o[last]=v;S.dirty=true};
 const t=(p,tag='span',cls='')=>`<${tag}${cls?` class="${cls}"`:''} data-k="${p}">${S.edit?esc(get(p)):md(get(p))}</${tag}>`;
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const md=s=>esc(s).replace(/([·~∼\/])/g,'\u2060$1\u2060').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
 const C=()=>D.companies[S.co];const cp=k=>`companies.${S.co}.${k}`;
 function fromHash(){const h=location.hash.slice(1).split('-');if(D.companies[h[0]])S.co=h[0];if(VIEWS[h[1]])S.view=h[1];else S.view='pf'}
 function bar(){
