@@ -103,6 +103,7 @@ th{font-size:14px;color:var(--mute);font-weight:500;border-bottom:2px solid var(
 .sheet .sub{color:var(--mute);margin:6px 0 0;font-size:15px}
 .sheet p{margin:0 0 10px}
 .plink{display:none}
+.plink a{white-space:nowrap}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:10px;max-width:min(92vw,520px);z-index:50;box-shadow:0 8px 24px #0006;display:none}
 .toast.show{display:block}
 .editing [data-k]{outline:1px dashed var(--teal);outline-offset:2px;border-radius:3px;cursor:text}
@@ -192,7 +193,7 @@ function render(){
  const root=$('#root');
  root.className=S.edit?'editing':'';
  const url=`https://sedori92.github.io/portfolio/${S.co}/`;
- root.innerHTML=bar()+`<div class="plink w">${esc(D.name)} · ${esc(D.phone)} · ${esc(D.email)} · 온라인 포트폴리오 <a href="${url}">${url}</a></div>`+views[S.view]()+foot();
+ root.innerHTML=bar()+`<div class="plink w">${esc(D.name)} · ${esc(D.phone)} · ${esc(D.email)} · 온라인 포트폴리오 <a href="${url}">${url}</a>${(()=>{const v=D.projects.find(p=>p.video);return v?` · <a href="${esc(v.video)}">▶ 시연 영상 보기</a>`:''})()}</div>`+views[S.view]()+foot();
  if(S.edit)root.querySelectorAll('[data-k]').forEach(el=>{el.contentEditable='true';el.spellcheck=false});
  document.title=`류제형 · ${C().company} ${VIEWS[S.view]}`;
  const g=$('#gantt');if(g){ro.disconnect();ro.observe(g)}
