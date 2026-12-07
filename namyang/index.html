@@ -43,6 +43,7 @@ button:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--tea
 .fg{background:#1E3A8A;border-radius:12px;padding:14px 16px}
 .fg b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:900;color:#fff;line-height:1.2}
 .fg span{font-size:14px;color:#c7d2fe}
+.vbtn{display:inline-block;margin-top:18px;background:#0D9488;color:#fff;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none}
 .tl{margin-top:22px;background:#111c34;border-radius:14px;padding:14px 16px 6px}
 .tl p{margin:0;font-size:14px;color:#94a3b8}
 .fig{position:relative;height:280px}
@@ -122,7 +123,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 let D=JSON.parse(document.getElementById('data').textContent);
 try{const l=localStorage.getItem('ryu-pf-draft');if(l&&!window.claude)D=JSON.parse(l)}catch(e){}
-const S={co:D.order[0],view:'pf',filter:'all',open:new Set([0]),edit:false,dirty:false};
+const S={co:D.order[0],view:'pf',filter:'all',open:new Set([0,1]),edit:false,dirty:false};
 const VIEWS={pf:'포트폴리오',cv:'이력서',si:'자기소개서'};
 const GANTT=[['국세청 세무 실무',1992.7,2009.1,'세목별 신고관리·세무조사 17년'],['법무·송무',2009.1,2013.1,''],['납세자보호실',2013.1,2015,'고충민원'],['법무·송무',2015,2018,'조세소송 150여 건'],['세무서 팀장',2018,2024.8,'팀원 8~12명, 7년'],['강의',2024.85,2025.5,'전산회계·세무'],['AI 교육·프로젝트',2026.45,2026.96,'AI 과정·PoC']];
 const get=p=>p.split('.').reduce((o,k)=>o?.[k],D);
@@ -145,7 +146,7 @@ function pf(){
  return `<header class="hero"><div class="w">
  <span class="tag">${t(cp('company'))} · ${t(cp('job'))} 지원</span>
  <h1>${t(cp('headline'))}</h1>${t(cp('lead'),'p','lead')}
- <div class="figs">${c.figs.map((f,i)=>`<div class="fg">${t(cp(`figs.${i}.0`),'b')}${t(cp(`figs.${i}.1`))}</div>`).join('')}</div>
+ ${(()=>{const v=D.projects.find(p=>p.video);return v?`<a class="vbtn" href="${esc(v.video)}">▶ 피크가드 시연 영상 보기 (2분 23초)</a>`:''})()}<div class="figs">${c.figs.map((f,i)=>`<div class="fg">${t(cp(`figs.${i}.0`),'b')}${t(cp(`figs.${i}.1`))}</div>`).join('')}</div>
  <div class="tl"><p>32년의 공직과 2026년의 전환. 오른쪽 청록 구간은 2024년 이후를 크게 늘려 그렸습니다.</p><div class="fig"><svg id="gantt" role="img" aria-label="1992년부터 2026년까지 경력 일정표"></svg></div></div>
  </div></header>
  <section><div class="w"><h2>${t(cp('reqTitle'))}</h2>
